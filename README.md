@@ -4,7 +4,7 @@ A small offline calculator for a single planned TRON smart-contract call, such a
 
 This is an educational estimate, not a live quote. The GASTX direct-transfer pack snapshot (26 December 2026) is 65,000 Energy for 2 TRX or 131,000 Energy for 4 TRX, each for 60 minutes. Verify current pricing and payment instructions on the [GASTX pricing page](https://www.gastx.org/en/pricing) before any actual purchase. The calculator never outputs a payment address or asks you to pay.
 
-**Quickstart:** [Español](docs/quickstart-multilingual.md#español) · [Português do Brasil](docs/quickstart-multilingual.md#português-do-brasil) · [Tiếng Việt](docs/quickstart-multilingual.md#tiếng-việt)
+**Quickstart:** [简体中文](docs/quickstart-zh-cn.md) · [Español](docs/quickstart-multilingual.md#español) · [Português do Brasil](docs/quickstart-multilingual.md#português-do-brasil) · [Tiếng Việt](docs/quickstart-multilingual.md#tiếng-việt)
 
 **한국어:** [TRC20 USDT OUT_OF_ENERGY 오류 해결 가이드](docs/trc20-out-of-energy-ko.md)
 
