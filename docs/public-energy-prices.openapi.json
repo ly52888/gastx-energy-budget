@@ -1,0 +1,223 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GASTX Public TRON Energy Prices",
+    "version": "1.0.0",
+    "description": "Anonymous read-only publication of the two standard 60-minute GASTX direct-transfer TRON Energy packages. Amounts are total SUN (1 TRX = 1,000,000 SUN). Published terms only: not inventory, guaranteed quotation, supplier acceptance, payment or fulfillment proof. Never submit payment or wallet secrets to this API. If unavailable, hide current terms rather than reusing cached prices."
+  },
+  "servers": [
+    {
+      "url": "https://www.gastx.org"
+    }
+  ],
+  "paths": {
+    "/api/public/energy-prices": {
+      "get": {
+        "operationId": "getPublicEnergyPrices",
+        "summary": "Read published terms",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Published terms",
+            "headers": {
+              "Cache-Control": {
+                "description": "Current published terms are not cacheable.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schemaVersion": {
+                      "type": "integer",
+                      "const": 1
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "published_terms"
+                    },
+                    "source": {
+                      "type": "string",
+                      "const": "public_website_pricing"
+                    },
+                    "pricingUrl": {
+                      "type": "string",
+                      "const": "https://www.gastx.org/en/pricing"
+                    },
+                    "network": {
+                      "type": "string",
+                      "const": "TRON"
+                    },
+                    "resource": {
+                      "type": "string",
+                      "const": "ENERGY"
+                    },
+                    "paymentMode": {
+                      "type": "string",
+                      "const": "direct_transfer_originating_wallet"
+                    },
+                    "currency": {
+                      "type": "string",
+                      "const": "TRX"
+                    },
+                    "amountUnit": {
+                      "type": "string",
+                      "const": "SUN"
+                    },
+                    "durationMinutes": {
+                      "type": "integer",
+                      "const": 60
+                    },
+                    "packs": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "prefixItems": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "energy": {
+                              "type": "integer",
+                              "const": 65000
+                            },
+                            "amountSun": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "energy",
+                            "amountSun"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "energy": {
+                              "type": "integer",
+                              "const": 131000
+                            },
+                            "amountSun": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "energy",
+                            "amountSun"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ],
+                      "items": false
+                    },
+                    "configurationUpdatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+                    },
+                    "observedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+                    }
+                  },
+                  "required": [
+                    "schemaVersion",
+                    "status",
+                    "source",
+                    "pricingUrl",
+                    "network",
+                    "resource",
+                    "paymentMode",
+                    "currency",
+                    "amountUnit",
+                    "durationMinutes",
+                    "packs",
+                    "configurationUpdatedAt",
+                    "observedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Terms unavailable",
+            "headers": {
+              "Cache-Control": {
+                "description": "Current published terms are not cacheable.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schemaVersion": {
+                      "type": "integer",
+                      "const": 1
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "unavailable"
+                    },
+                    "error": {
+                      "type": "string",
+                      "const": "PUBLIC_PRICING_UNAVAILABLE"
+                    }
+                  },
+                  "required": [
+                    "schemaVersion",
+                    "status",
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "operationId": "headPublicEnergyPrices",
+        "summary": "Check published terms availability (no body)",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Published terms",
+            "headers": {
+              "Cache-Control": {
+                "description": "Current published terms are not cacheable.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Terms unavailable",
+            "headers": {
+              "Cache-Control": {
+                "description": "Current published terms are not cacheable.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
