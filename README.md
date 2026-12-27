@@ -6,6 +6,8 @@ This is an educational estimate, not a live quote. The GASTX direct-transfer pac
 
 **Quickstart:** [Español](docs/quickstart-multilingual.md#español) · [Português do Brasil](docs/quickstart-multilingual.md#português-do-brasil) · [Tiếng Việt](docs/quickstart-multilingual.md#tiếng-việt)
 
+**한국어:** [TRC20 USDT OUT_OF_ENERGY 오류 해결 가이드](docs/trc20-out-of-energy-ko.md)
+
 ## Run
 
 Use Node.js 18+; no package installation required.
