@@ -33,6 +33,10 @@ The public direct-purchase route does not require an account or a web order. A u
 
 Energy varies with contract execution, account state and network parameters. The caller's `fee_limit` is not merely a burn-shortfall budget; consult the official rules. Bandwidth has separate consumption and charging rules, including the original TRX rental-payment transaction. The tool does not calculate bandwidth, account activation, other charges, multi-pack stacking, delivery, or the success of the real transaction. It does not generate an order or authorize any payment.
 
+## Optional public price reference
+
+The calculator stays offline. Developers who separately need current published GASTX direct-transfer terms can use the [read-only price feed reference](docs/public-energy-prices.md) and its [OpenAPI description](docs/public-energy-prices.openapi.json). Never treat the feed as payment, inventory, or delivery proof.
+
 ## Protocol references
 
 - [TRON resource model](https://developers.tron.network/docs/resource-model)
